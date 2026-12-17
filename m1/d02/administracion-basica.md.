@@ -1,0 +1,45 @@
+# Administracion basica - nexo-srv
+
+## Que se hizo y por que
+
+- Usuarios, grupos y permisos: Se revisaron y organizaron usuarios, grupos y permisos para aplicar el principio de minimo privilegio y proteger los recursos del sistema.
+- Restriccion de sudo: Se limitaron los comandos permitidos mediante sudo para reducir privilegios innecesarios y se comprobo que los comandos no autorizados son denegados.
+- Paquetes con apt: Se actualizo el indice de paquetes y se instalaron htop, git, curl y tree para contar con herramientas de monitorizacion, control de versiones, red y exploracion de directorios.
+- Servicios y registros: Se consulto el estado de cron con systemctl status cron --no-pager y los registros de ssh con journalctl -u ssh -n 20 --no-pager para comprobar el funcionamiento y los accesos.
+- Zona horaria: Se establecio Europe/Madrid con timedatectl para mantener alineadas la hora local y los registros del sistema.
+
+## Salidas de comprobacion
+
+Permisos de sudo para lucia y denegacion de lectura de /etc/shadow:
+
+```text
+User lucia may run the following commands on nexo-srv:
+    (root) /usr/bin/systemctl, /usr/bin/journalctl, /usr/bin/apt
+lucia@nexo-srv:~$ sudo cat /etc/shadow
+Sorry, user lucia is not allowed to execute '/usr/bin/cat /etc/shadow' as root on nexo-srv.
+```
+
+Informacion del paquete git y estado del servicio cron:
+
+```text
+Package: git
+Version: 1:2.43.0-1ubuntu7.5
+Priority: optional
+Section: vcs
+Origin: Ubuntu
+
+cron.service - Regular background program processing daemon
+     Active: active (running)
+```
+
+Zona horaria configurada:
+
+```text
+               Local time: jue 2026-12-17 22:44:02 CET
+           Universal time: jue 2026-12-17 21:44:02 UTC
+                 RTC time: jue 2026-12-17 21:44:02
+                Time zone: Europe/Madrid (CET, +0100)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+```
